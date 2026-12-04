@@ -1,0 +1,32 @@
+[project]
+name = "sec-search-rl"
+version = "0.1.0"
+description = "SQLite FTS5 SEC filing search harness (V1/V2), score-centered GRPO, exact context-cap replay, and paired evaluation on GLM-5.4."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "numpy>=2.0",
+    "regex>=2024.0",
+    "tinker>=0.26.0",
+    "transformers>=4.45",
+]
+
+[project.optional-dependencies]
+score-centered = ["modal-spindle @ git+https://github.com/modal-projects/spindle.git@v0.1.9"]
+prep = ["pyarrow>=18.0"]
+modal = ["modal>=1.6"]
+figures = ["matplotlib>=3.9"]
+dev = ["pytest>=8.0", "ruff>=0.15.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ANN", "ASYNC", "B", "E4", "E7", "E9", "F", "FURB", "I", "PIE", "PLE", "RUF", "SIM", "UP"]
+ignore = ["ASYNC109", "RUF001"]
